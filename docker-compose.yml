@@ -1,9 +1,10 @@
 
 services:
-  mysql-84-07-test:
-    image: aqr199/mysql:8.4.7
+  mysql-56-51:
+    build: .
+    #image: aqr199/mysql:5.6.51
     #image: mysql:8.4.7
-    container_name: mysql_84_07
+    container_name: mysql-56-51
     init: true
     command: ["mysqld", "--mysqlx=OFF", "--innodb_fast_shutdown=1", "--innodb_buffer_pool_dump_at_shutdown=OFF", "--innodb_io_capacity=200"]
     # 設置環境變數，這是 MySQL 鏡像啟動所必需的
