@@ -1,0 +1,39 @@
+
+services:
+  mysql-84-07-test:
+    image: aqr199/mysql:8.4.7
+    #image: mysql:8.4.7
+    container_name: mysql_84_07
+    init: true
+    command: ["mysqld", "--mysqlx=OFF", "--innodb_fast_shutdown=1", "--innodb_buffer_pool_dump_at_shutdown=OFF", "--innodb_io_capacity=200"]
+    # 設置環境變數，這是 MySQL 鏡像啟動所必需的
+    environment:
+      # ⚠️ 這是 root 用户的密碼，請務必替換為您自己的強密碼
+      #MYSQL_ROOT_PASSWORD: icYwJBq6rRFwz0u9Nft9 
+      - MYSQL_ROOT_PASSWORD=icYwJBq6rRFwz0u9Nft9 # 根用戶密碼
+      - PUID=1000
+      - PGID=1000
+      # 選擇性：指定一個啟動時要建立的預設資料庫名稱
+      # MYSQL_DATABASE: my_app_db
+      # 選擇性：指定一個非 root 的預設使用者和密碼
+      # MYSQL_USER: my_user
+      # MYSQL_PASSWORD: my_user_password
+      
+    # 設定連接埠映射：將主機的 3306 連接埠映射到容器的 3306 連接埠
+    # 這樣您就可以透過主機的 localhost:3306 存取資料庫
+    ports:
+      - "3309:3306"
+      
+    # 資料持久化：非常重要！防止容器刪除時資料遺失
+    volumes:
+      # 1. 將資料庫的實際資料儲存到名為 'mysql_data_56' 的 Docker Volume 中
+      #- mysql_data_56:/var/lib/mysql
+      # 2. 選擇性：如果您需要自訂 MySQL 設定檔
+      # - ./my.cnf:/etc/mysql/my.cnf:ro
+      - db_data:/var/lib/mysql
+      #- /mnt/docker/mysql-5.6.51/my.cnf:/etc/my.cnf
+      
+    # 設定容器的重啟策略
+    restart: always 
+volumes:
+  db_data:
